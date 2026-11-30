@@ -28,13 +28,15 @@ jobs:
           credentials_json: ${{ secrets.GCP_SERVICE_ACCOUNT }}
 
       - name: Set up gcloud CLI
-        uses: google-github-actions/setup-gcloud@v2
-
-      - name: Set up gcloud plugins
-        run: gcloud components install gke-gcloud-auth-plugin
+        uses: google-github-actions/setup-gcloud@v3
+        with:
+          version: '584.0.0'
 
       - name: Authorize kubectl CLI
-        run: gcloud container clusters get-credentials contrails-gke-general --region us-east1
+        uses: google-github-actions/get-gke-credentials@v2
+        with:
+          cluster_name: contrails-gke-general
+          location: us-east1
 
       - name: Deploy helm resources
         working-directory: psdb-contrails-default-proxy/helm
