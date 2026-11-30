@@ -201,7 +201,8 @@ Reliability key:
 |---|---|---|---|---|
 | `_chunk_hash`, `_processed_at` | integer | – | Internal processing fields | Can be ignored. |
 | `seg_cnt` | integer | count | Number of 1-minute flight segments (approximately the flight time in minutes) | Observed. Many final segments missing ([§4.3](#43-field-caveats)). |
-| `seg_ef_cnt`, `seg_pos_ef_cnt`, `seg_ef_nan_cnt` | integer | count | Segments with non-zero, positive (warming), and undefined energy forcing | Modelled. |
+| `seg_ef_cnt`, `seg_pos_ef_cnt` | integer | count | Segments with non-zero or positive (warming). | Modelled. |
+| `seg_ef_nan_cnt` | integer | count | Segments nan EF value; mostly outisde weather modeling range (aircraft climbing and descending below contrail-generation altitudes). | Modelled. |
 | `chunk_len_km` | float | km | Distance flown along the track | Observed. Many exclude the final segment ([§4.3](#43-field-caveats)). |
 | `lat_start`, `lon_start`, `lat_end`, `lon_end` | float | degrees | First and last tracked positions | Observed. May be a point added near the origin or destination airport ([§8.3](#83-departure-and-arrival-airports)). |
 | `time_start`, `time_end` | timestamp | ISO8601 UTC | Times of the first and last tracked positions | Observed. |
@@ -273,7 +274,7 @@ What this means in practice:
 
 - Airports come from Spire's matching of flights to airline schedules. They are not inferred from where the track starts and ends.
 - **Flights with no airport, or an unrecognised one, are kept.**
-- Where an airport is known, the flight is excluded if its track starts or ends more than 200 km from that airport ([§9](#9-flights-excluded-from-the-dataset)). 
+- Where an airport is known, the flight is excluded if its track starts or ends more than 200 km from that airport ([§9](#9-flights-excluded-from-the-dataset)).
 - When a track starts or ends a short distance from a known airport (10–400 km, and no more than 10% of the route distance), a point at 1,000 ft above the airport is added to complete the track.
 
 ### 8.4 One value per flight
