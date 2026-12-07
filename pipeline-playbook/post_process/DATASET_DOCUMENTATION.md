@@ -141,8 +141,8 @@ All batches use the same contrail model setup:
 | Component | Version / setting |
 |---|---|
 | Contrail model | CoCiP (Contrail Cirrus Prediction model), in pycontrails **0.60.3** |
-| BADA 3 integration | pycontrails-bada 0.7.5 |
 | Aircraft performance | Poll–Schumann, with BADA 3 as fallback |
+| BADA 3 integration | pycontrails-bada 0.7.5 |
 | Weather | ERA5, 0.25°, hourly, 26 pressure levels 134–416 hPa |
 | Humidity correction | pycontrails `ExponentialBoostLatitudeCorrectionHumidityScaling`, default settings |
 | Integration time step | 5 minutes |
@@ -153,7 +153,10 @@ The pycontrails version, performance model and nvPM method are recorded for each
 
 Flight tracks were cleaned and checked with pycontrails 0.60.4 for the 2024–2025 batch and 0.63.0 for all other batches. The two versions differ only in the speed threshold described in [§4.2](#42-differences-between-processing-batches).
 
-TODO (internal): confirm the recorded `pycontrails_ver` values for each batch before sending.
+The pycontrails configuration used is described [here](https://apidocs.contrails.org/notebooks/cocip-configuration.html#CoCiP-configuration).
+
+A description of the ERA5 data used (list of pressure levels, etc.) is [here](https://apidocs.contrails.org/notebooks/cocip-configuration.html#Meteorology).
+
 
 ---
 
@@ -178,7 +181,7 @@ AGWP_H [J per kg CO2] = AGWP_H [W m⁻² yr kg⁻¹] × 5.101 × 10^14 m² × 31
 This gives the following factors:
 
 | Time horizon | kg CO2e per MJ of EF |
-|---|---|---|
+|---|---|
 | GWP20 | 1.0361 × 10^-3 |
 | GWP50 | 4.9262 × 10^-4 |
 | GWP100 | 2.9669 × 10^-4 |
@@ -189,7 +192,7 @@ This gives the following factors:
 
 ## 7. Data fields
 
-One row per flight. Each flight is uniquely identified by the sets of  (`flight_id`, `time_start`). Columns appear in the CSV files in the order below. TODO (internal): confirm the column order against a delivered file.
+One row per flight. Each flight is uniquely identified by the sets of  (`flight_id`, `time_start`). Columns appear in the CSV files in the order below.
 
 Reliability key:
 - **Observed:** taken directly from the tracking data, or calculated from it.
