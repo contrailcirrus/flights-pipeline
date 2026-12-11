@@ -21,7 +21,7 @@ All times are UTC.
 
 ## 1. Dates covered
 
-The inventory covers flights that **started** between **2019-01-02 00:00 UTC** and **2026-10-31 23:59:59 UTC**. A flight is assigned to the date of its first observed position (`time_start`), so some flights that start late on the last day end after the cutoff. Due to the processing of the dataset, some may even start after that cutoff slightly for flights where the available ADS-B data started before the data cutoff, but then was trimmed to attempt to remove artifacts or time on the ground. Similarly, a few flights start a few minutes before 2019-01-02 since their earliest waypoints were not at their origin airport and our pipeline extends short gaps to origin or destination airports using 3D haversine interpolation.
+The inventory covers flights that **started** between **2019-01-02 00:00 UTC** and **2026-11-30 23:59:59 UTC**. A flight is assigned to the date of its first observed position (`time_start`), so some flights that start late on the last day end after the cutoff. Due to the processing of the dataset, some may even start after that cutoff slightly for flights where the available ADS-B data started before the data cutoff, but then was trimmed to attempt to remove artifacts or time on the ground. Similarly, a few flights start a few minutes before 2019-01-02 since their earliest waypoints were not at their origin airport and our pipeline extends short gaps to origin or destination airports using 3D haversine interpolation.
 
 January 1st 2019 is not included, because this is the cutoff of our ADS-B dataset and meterology dataset, and flights already in the air at midnight have no earlier tracking or weather data to start from.
 
@@ -38,6 +38,8 @@ The data was produced in several processing batches. Each batch is internally co
 | 2026 Q1 | 2026-01-01 → 2026-03-31 | September 2026 | 7,336,778 |
 | 2026 Q2 | 2026-04-01 → 2026-06-30 | September 2026 | 7,643,105 |
 | 2026 Q3 | 2026-07-01 → 2026-09-30 | October 2026 | 8,332,526 |
+| 2026 October | 2026-10-01 → 2026-10-31 | November 2026 | 2,707,200 |
+| 2026 November | 2026-11-01 → 2026-11-30 | December 2026 | 2,425,324 |
 
 
 ---
@@ -335,20 +337,25 @@ Flights with unrecognised airports or unusually steep climbs or descents are **k
 | 2023 | 7–20 | 4–5 | 19–31 |
 | 2024 | 14–24 | 6–13 | 25–35 |
 | 2025 | 17–35 (highest in Apr–Aug) | 12–14 | 28–48 |
-| 2026 Q1–Q3, 10 | 4–6 | 10–12 | 15–17.5 |
+| 2026 (Jan–Nov) | 4–6 | 10–12 | 15–17.5 |
 
 "Total excluded" also includes data points removed during cleaning.
 
-**Reasons for failing the checks in §9.2.** Each column shows the percentage of excluded flights that failed each check. A flight can fail several checks, so columns add up to more than 100%.
+**Reasons for failing the checks in §9.2.** Each row shows the percentage of a batch's excluded flights that failed each check. A flight can fail several checks, so rows add up to more than 100%.
 
-| Reason | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025 | 2026 Q1 | 2026 Q2 | 2026 Q3 | 2026 10 |
-|---|---|---|---|---|---|---|---|---|---|---| --- |
-| Departure airport mismatch | **49.7** | 37.1 | **43.4** | 12.2 | 28.4 | 14.0 | 5.0 | 32.7 | 33.9 | 34.6 | 33.7 |
-| Arrival airport mismatch | 45.1 | **48.8** | 42.1 | 10.3 | **33.9** | 10.4 | 5.6 | **37.4** | **39.5** | **40.5** | **39.2** |
-| Too slow | 36.3 | 36.1 | 35.3 | **42.8** | 32.1 | **45.1** | **49.2** | 10.7 | 9.9 | 10.2   | 9.7 |
-| Too short | 16.9 | 19.8 | 18.6 | 26.7 | 11.5 | 40.9 | 39.3 | 29.0 | 26.3 | 26.8 | 27.0|
-| Irregular altitude profile | 7.5 | 12.9 | 10.1 | 27.9 | 18.1 | 2.9 | 6.8 | 9.6 | 9.9 | 8.1 | 6.8 |
-| Too fast | 0.1 | 0.04 | 0.05 | 0.1 | 13.0 | 1.0 | 0.1 | 0.9 | 0.5 | 0.5 | 0.5 |
-| Too long | 1.0 | 0.8 | 0.9 | 1.6 | 0.8 | 0.05 | 0.0 | 0.05 | 0.06 | 0.04 | 0.03 |
+| Batch | Departure airport mismatch | Arrival airport mismatch | Too slow | Too short | Irregular altitude profile | Too fast | Too long |
+|---|---|---|---|---|---|---|---|
+| 2019 | **49.7** | 45.1 | 36.3 | 16.9 | 7.5 | 0.1 | 1.0 |
+| 2020 | 37.1 | **48.8** | 36.1 | 19.8 | 12.9 | 0.04 | 0.8 |
+| 2021 | **43.4** | 42.1 | 35.3 | 18.6 | 10.1 | 0.05 | 0.9 |
+| 2022 | 12.2 | 10.3 | **42.8** | 26.7 | 27.9 | 0.1 | 1.6 |
+| 2023 | 28.4 | **33.9** | 32.1 | 11.5 | 18.1 | 13.0 | 0.8 |
+| 2024 | 14.0 | 10.4 | **45.1** | 40.9 | 2.9 | 1.0 | 0.05 |
+| 2025 | 5.0 | 5.6 | **49.2** | 39.3 | 6.8 | 0.1 | 0.0 |
+| 2026 Q1 | 32.7 | **37.4** | 10.7 | 29.0 | 9.6 | 0.9 | 0.05 |
+| 2026 Q2 | 33.9 | **39.5** | 9.9 | 26.3 | 9.9 | 0.5 | 0.06 |
+| 2026 Q3 | 34.6 | **40.5** | 10.2 | 26.8 | 8.1 | 0.5 | 0.04 |
+| 2026 Oct | 33.7 | **39.2** | 9.7 | 27.0 | 6.8 | 0.5 | 0.03 |
+| 2026 Nov | 31.7 | **37.9** | 10.6 | 28.7 | 7.6 | 0.8 | 0.03 |
 
-The largest reason in each column is in bold.
+The largest reason in each row is in bold.

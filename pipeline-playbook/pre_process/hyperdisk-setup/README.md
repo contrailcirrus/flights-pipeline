@@ -144,7 +144,12 @@ trajectory-worker-deploy-<dev/prod>.yaml
 We pay for the HyperdiskML instance and the storage of the zarr stores in the staging
 bucket from Step 0.
 
-To tear down these resources when not in use:
+Quick teardown:
+- Ensure TrajectoryWorker is unschedulable (no pods actually instantiated/running) by setting standard k8s cluster to 0 nodes
+- Delete the `PVC` resource created in step 2
+- Ensure the Hyperdisk ML disk is removed in the GCP Console Compute Engine/Disks view
+
+The more involved tear down when the TW will be redeployed:
 - redeploy the TrajectoryWorker, _commenting-out/removing the `volumes` and `volumesMount` from the pod spec.
 - confirm that the TW has been redeployed, and no pods (in dev or prod) are bound to the `PVC` from Step 2
 - delete the `PVC` resource created in step 2

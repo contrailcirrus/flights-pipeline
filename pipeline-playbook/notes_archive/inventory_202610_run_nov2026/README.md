@@ -239,19 +239,6 @@ gsutil -m rm -r gs://contrails-301217-fp-prod-trajectory-worker/stderr/*
 
 Updated the `bq_load_*_logs.sh` scripts to set the log source prefix for the new data run (in `gs://contrails-301217-flights-pipeline-prod/logs/inventory_202610_run_nov2026`) as well as the destination table for the new run (`flights_pipeline_prod.logs_inventory_202610_run_nov2026`). Removed the `--max_bad_records` flag from the `bq load` command.
 
-Now I noticed that I had never merged in the fix for the `airline_iata: [null]` logs from restarting a job. That fix was merged into `develop`, but never into the `main` branch, so it wasn't deployed and running. Oops! Instead of a few hundred issues, this time we had thousands for some reason. That led me to have Claude write a quick script to fix the logs:
-
-* fix_repeated_nulls.jq
-* fix_twjf_logs_gcs.sh
-
-I ran the fix on my VM with:
-
-```shell
-$ ./fix_twjf_logs_gcs.sh gs://contrails-301217-flights-pipeline-prod/logs/inventory_2026Q3_run_oct2026/twjf-logs gs://contrails-301217-flights-pipeline-prod/logs/inventory_2026Q3_run_oct2026/twjf-logs-fixed
-```
-
-Now, after changing the `bq_load_twjf_logs.sh` script to point to logs in `gs://contrails-301217-flights-pipeline-prod/logs/inventory_2026Q3_run_oct2026/twjf-logs-fixed`, the log load ran smoothly.
-
 Ran scripts:
 ```shell
 ./bq_load_twjf_logs.sh 2>&1 | tee logs/bq_load_twjf_logs_202610_run_nov2026.log

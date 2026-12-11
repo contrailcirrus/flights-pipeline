@@ -11,6 +11,10 @@ Below, we have a summary of each dataset, and some top-level statistics from the
 * `contrails-301217.flights_pipeline_prod.inventory_2019_run_jun2026_summary`
 * `contrails-301217.flights_pipeline_prod.logs_inventory_2019_run_june2026`
 
+Total flights in dataset: 18,346,795
+
+Total flight segments (minutes) in dataset: 2,739,659,300
+
 
 Using the [total_time_and_skipped.sql](sql/total_time_and_skipped.sql) query modified for the 2019 datasets, we find the following monthly flight minutes breakdown:
 
@@ -52,6 +56,10 @@ The 2020 dataset runs from 2020-01-01T00:00:00 to 2020-12-31T23:59:59. It was ru
 * `contrails-301217.flights_pipeline_prod.inventory_2020_run_jun2026_summary`
 * `contrails-301217.flights_pipeline_prod.logs_inventory_2020_run_june2026`
 
+Total flights in dataset: 12,148,658
+
+Total flight segments (minutes) in dataset: 1,699,967,074
+
 Using the [total_time_and_skipped.sql](sql/total_time_and_skipped.sql) query modified for the 2020 datasets, we find the following monthly flight minutes breakdown:
 
 
@@ -90,6 +98,10 @@ The 2021 dataset runs from 2021-01-01T00:00:00 to 2021-12-31T23:59:59. It was ru
 * `contrails-301217.flights_pipeline_prod.inventory_2021_run_jun2026_segments`
 * `contrails-301217.flights_pipeline_prod.inventory_2021_run_jun2026_summary`
 * `contrails-301217.flights_pipeline_prod.logs_inventory_2021_run_june2026`
+
+Total flights in dataset: 15,617,259
+
+Total flight segments (minutes) in dataset: 2,158,474,062
 
 Using the [total_time_and_skipped.sql](sql/total_time_and_skipped.sql) query modified for the 2021 datasets, we find the following monthly flight minutes breakdown:
 
@@ -131,6 +143,10 @@ The 2022 dataset runs from 2022-01-01T00:00:00 to 2022-12-31T23:59:59. It was ru
 * `contrails-301217.flights_pipeline_prod.inventory_2022_run_jun2026_summary`
 * `contrails-301217.flights_pipeline_prod.logs_inventory_2022_run_june2026`
 
+Total flights in dataset: 20,886,689
+
+Total flight segments (minutes) in dataset: 2,929,354,948
+
 Using the [total_time_and_skipped.sql](sql/total_time_and_skipped.sql) query modified for the 2022 datasets, we find the following monthly flight minutes breakdown:
 
 | month | twjf_input_mins | twjf_resampled_input_mins | twjf_skipped_minutes | twjf_passed_minutes | twjf_input_minutes_passed | tw_output_minutes | twjf_skipped_perc | tw_dropped_perc | total_dropped_perc |
@@ -168,6 +184,10 @@ The 2023 dataset runs from 2023-01-01T00:00:00 to 2023-12-31T23:59:59. It was ru
 * `contrails-301217.flights_pipeline_prod.inventory_2023_run_jun2026_segments`
 * `contrails-301217.flights_pipeline_prod.inventory_2023_run_jun2026_summary`
 * `contrails-301217.flights_pipeline_prod.logs_inventory_2023_run_june2026`
+
+Total flights in dataset: 26,465,836
+
+Total flight segments (minutes) in dataset: 3,674,764,025
 
 Using the [total_time_and_skipped.sql](sql/total_time_and_skipped.sql) query modified for the 2023 datasets, we find the following monthly flight minutes breakdown:
 
@@ -207,6 +227,10 @@ The 2024-2025 dataset runs from 2024-01-01T00:00:00 to 2025-12-31T23:59:59. It w
 * `contrails-301217.flights_pipeline_prod.inventory_2024_2025_run_march2026_segments`
 * `contrails-301217.flights_pipeline_prod.inventory_2024_2025_run_march2026_summary`
 * `contrails-301217.flights_pipeline_prod.logs_inventory_2024_2025_run_march2026`
+
+Total flights in dataset: 58,381,984
+
+Total flight segments (minutes) in dataset: 8,287,959,832
 
 Using the [total_time_and_skipped.sql](sql/total_time_and_skipped.sql) query modified for the 2024-2025 datasets, we find the following monthly flight minutes breakdown:
 
@@ -281,6 +305,10 @@ The Q1 BQ datasets produced were:
 * `contrails-301217.flights_pipeline_prod.inventory_2026Q1_run_sept2026_summary`
 * `contrails-301217.flights_pipeline_prod.logs_inventory_2026Q1_run_sept2026`
 
+Total flights in dataset: 7,336,778
+
+Total flight segments (minutes) in dataset: 1,070,722,762
+
 Using the [total_time_and_skipped.sql](sql/total_time_and_skipped.sql) query modified for the 2026Q1 datasets, we find the following monthly flight minutes breakdown:
 
 | month | twjf_input_mins | twjf_resampled_input_mins | twjf_skipped_minutes | twjf_passed_minutes | twjf_input_minutes_passed | tw_output_minutes | twjf_skipped_perc | tw_dropped_perc | total_dropped_perc |
@@ -310,6 +338,10 @@ The Q2 BQ datasets produced were:
 * `contrails-301217.flights_pipeline_prod.inventory_2026Q2_run_sept2026_summary`
 * `contrails-301217.flights_pipeline_prod.logs_inventory_2026Q2_run_sept2026`
 
+Total flights in dataset: 7,643,105
+
+Total flight segments (minutes) in dataset: 1,094,195,411
+
 Using the [total_time_and_skipped.sql](sql/total_time_and_skipped.sql) query modified for the 2026Q2 datasets, we find the following monthly flight minutes breakdown:
 
 | month | twjf_input_mins | twjf_resampled_input_mins | twjf_skipped_minutes | twjf_passed_minutes | twjf_input_minutes_passed | tw_output_minutes | twjf_skipped_perc | tw_dropped_perc | total_dropped_perc |
@@ -337,6 +369,10 @@ The Q3 BQ datasets produced were:
 * `contrails-301217.flights_pipeline_prod.inventory_2026Q3_run_oct2026_segments`
 * `contrails-301217.flights_pipeline_prod.inventory_2026Q3_run_oct2026_summary`
 * `contrails-301217.flights_pipeline_prod.logs_inventory_2026Q3_run_oct2026`
+
+Total flights in dataset: 8,332,526
+
+Total flight segments (minutes) in dataset: 1,207,539,513
 
 Using the [total_time_and_skipped.sql](sql/total_time_and_skipped.sql) query modified for the 2026Q3 datasets, we find the following monthly flight minutes breakdown:
 
@@ -369,6 +405,10 @@ The October BQ datasets produced were:
 * `contrails-301217.flights_pipeline_prod.inventory_202610_run_nov2026_summary`
 * `contrails-301217.flights_pipeline_prod.logs_inventory_202610_run_nov2026`
 
+Total flights in dataset: 2,707,200
+
+Total flight segments (minutes) in dataset: 391,266,884
+
 Using the [total_time_and_skipped.sql](sql/total_time_and_skipped.sql) query modified for the 202610 datasets, we find the following monthly flight minutes breakdown:
 
 | month | twjf_input_mins | twjf_resampled_input_mins | twjf_skipped_minutes | twjf_passed_minutes | twjf_input_minutes_passed | tw_output_minutes | twjf_skipped_perc | tw_dropped_perc | total_dropped_perc |
@@ -378,12 +418,43 @@ Using the [total_time_and_skipped.sql](sql/total_time_and_skipped.sql) query mod
 
 Using the [skipped_reasons_by_year_all_counts.sql](sql/skipped_reasons_by_year_all_counts.sql) query modified for the 202610 datasets, we find the following primary skip reasons from the TWJF:
 
-| reason | flights_with_reason | flights_with_reason_per_day | pct_of_skipped_flights | year | dataset |
-|---|---|---|---|---|---|
-| DestinationAirportError | 66645 | 2149.8 | 39.21 | 2026 | 10 |
-| OriginAirportError | 57415 | 1852.1 | 33.78 | 2026 | 10 |
-| FlightTooShortError | 45804 | 1477.5 | 26.95 | 2026 | 10 |
-| FlightTooSlowError | 16417 | 529.6 | 9.66 | 2026 | 10 |
-| FlightAltitudeProfileError | 11587 | 373.8 | 6.82 | 2026 | 10 |
-| FlightTooFastError | 878 | 28.3 | 0.52 | 2026 | 10 |
-| FlightTooLongError | 58 | 1.9 | 0.03 | 2026 | 10 |
+| reason | flights_with_reason | flights_with_reason_per_day | pct_of_skipped_flights | year |
+|---|---|---|---|---|
+| DestinationAirportError | 66645 | 2149.8 | 39.21 | 2026 | 
+| OriginAirportError | 57415 | 1852.1 | 33.78 | 2026 |
+| FlightTooShortError | 45804 | 1477.5 | 26.95 | 2026 |
+| FlightTooSlowError | 16417 | 529.6 | 9.66 | 2026 |
+| FlightAltitudeProfileError | 11587 | 373.8 | 6.82 | 2026 |
+| FlightTooFastError | 878 | 28.3 | 0.52 | 2026 |
+| FlightTooLongError | 58 | 1.9 | 0.03 | 2026 |
+
+**November**
+
+The November BQ datasets produced were:
+
+* `contrails-301217.flights_pipeline_prod.inventory_202611_run_dec2026_jobs`
+* `contrails-301217.flights_pipeline_prod.inventory_202611_run_dec2026_segments`
+* `contrails-301217.flights_pipeline_prod.inventory_202611_run_dec2026_summary`
+* `contrails-301217.flights_pipeline_prod.logs_inventory_202611_run_dec2026`
+
+Total flights in dataset: 2,425,324
+
+Total flight segments (minutes) in dataset: 357,607,922
+
+Using the [total_time_and_skipped.sql](sql/total_time_and_skipped.sql) query modified for the 202611 datasets, we find the following monthly flight minutes breakdown:
+
+| month | twjf_input_mins | twjf_resampled_input_mins | twjf_skipped_minutes | twjf_passed_minutes | twjf_input_minutes_passed | tw_output_minutes | twjf_skipped_perc | tw_dropped_perc | total_dropped_perc |
+|---|---|---|---|---|---|---|---|---|---|
+| 2026-11-01 | 421053114.0 | 418185286.0 | 15087599.0 | 403097687.0 | 405965515.0 | 357607604.0 | 3.58 | 11.21 | 15.07 |
+
+Using the [skipped_reasons_by_year_all_counts.sql](sql/skipped_reasons_by_year_all_counts.sql) query modified for the 202611 datasets, we find the following primary skip reasons from the TWJF:
+
+| reason | flights_with_reason | flights_with_reason_per_day | pct_of_skipped_flights | year |
+|---|---|---|---|---|
+| DestinationAirportError | 55245 | 1841.5 | 37.89 | 2026 |
+| OriginAirportError | 46272 | 1542.4 | 31.74 | 2026 |
+| FlightTooShortError | 41872 | 1395.7 | 28.72 | 2026 |
+| FlightTooSlowError | 15516 | 517.2 | 10.64 | 2026 |
+| FlightAltitudeProfileError | 11073 | 369.1 | 7.59 | 2026 |
+| FlightTooFastError | 1195 | 39.8 | 0.82 | 2026 |
+| FlightTooLongError | 44 | 1.5 | 0.03 | 2026 |
