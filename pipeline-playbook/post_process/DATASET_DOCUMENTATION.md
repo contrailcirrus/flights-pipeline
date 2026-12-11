@@ -341,16 +341,21 @@ Flights with unrecognised airports or unusually steep climbs or descents are **k
 
 "Total excluded" also includes data points removed during cleaning.
 
-**Reasons for failing the checks in §9.2.** Each column shows the percentage of excluded flights that failed each check. A flight can fail several checks, so columns add up to more than 100%.
+**Reasons for failing the checks in §9.2.** Each row shows the percentage of a batch's excluded flights that failed each check. A flight can fail several checks, so rows add up to more than 100%.
 
-| Reason | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025 | 2026 Q1 | 2026 Q2 | 2026 Q3 | 2026 Oct | 2026 Nov |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Departure airport mismatch | **49.7** | 37.1 | **43.4** | 12.2 | 28.4 | 14.0 | 5.0 | 32.7 | 33.9 | 34.6 | 33.7 | 31.7 |
-| Arrival airport mismatch | 45.1 | **48.8** | 42.1 | 10.3 | **33.9** | 10.4 | 5.6 | **37.4** | **39.5** | **40.5** | **39.2** | **37.9** |
-| Too slow | 36.3 | 36.1 | 35.3 | **42.8** | 32.1 | **45.1** | **49.2** | 10.7 | 9.9 | 10.2 | 9.7 | 10.6 |
-| Too short | 16.9 | 19.8 | 18.6 | 26.7 | 11.5 | 40.9 | 39.3 | 29.0 | 26.3 | 26.8 | 27.0 | 28.7 |
-| Irregular altitude profile | 7.5 | 12.9 | 10.1 | 27.9 | 18.1 | 2.9 | 6.8 | 9.6 | 9.9 | 8.1 | 6.8 | 7.6 |
-| Too fast | 0.1 | 0.04 | 0.05 | 0.1 | 13.0 | 1.0 | 0.1 | 0.9 | 0.5 | 0.5 | 0.5 | 0.8 |
-| Too long | 1.0 | 0.8 | 0.9 | 1.6 | 0.8 | 0.05 | 0.0 | 0.05 | 0.06 | 0.04 | 0.03 | 0.03 |
+| Batch | Departure airport mismatch | Arrival airport mismatch | Too slow | Too short | Irregular altitude profile | Too fast | Too long |
+|---|---|---|---|---|---|---|---|
+| 2019 | **49.7** | 45.1 | 36.3 | 16.9 | 7.5 | 0.1 | 1.0 |
+| 2020 | 37.1 | **48.8** | 36.1 | 19.8 | 12.9 | 0.04 | 0.8 |
+| 2021 | **43.4** | 42.1 | 35.3 | 18.6 | 10.1 | 0.05 | 0.9 |
+| 2022 | 12.2 | 10.3 | **42.8** | 26.7 | 27.9 | 0.1 | 1.6 |
+| 2023 | 28.4 | **33.9** | 32.1 | 11.5 | 18.1 | 13.0 | 0.8 |
+| 2024 | 14.0 | 10.4 | **45.1** | 40.9 | 2.9 | 1.0 | 0.05 |
+| 2025 | 5.0 | 5.6 | **49.2** | 39.3 | 6.8 | 0.1 | 0.0 |
+| 2026 Q1 | 32.7 | **37.4** | 10.7 | 29.0 | 9.6 | 0.9 | 0.05 |
+| 2026 Q2 | 33.9 | **39.5** | 9.9 | 26.3 | 9.9 | 0.5 | 0.06 |
+| 2026 Q3 | 34.6 | **40.5** | 10.2 | 26.8 | 8.1 | 0.5 | 0.04 |
+| 2026 Oct | 33.7 | **39.2** | 9.7 | 27.0 | 6.8 | 0.5 | 0.03 |
+| 2026 Nov | 31.7 | **37.9** | 10.6 | 28.7 | 7.6 | 0.8 | 0.03 |
 
-The largest reason in each column is in bold.
+The largest reason in each row is in bold.
